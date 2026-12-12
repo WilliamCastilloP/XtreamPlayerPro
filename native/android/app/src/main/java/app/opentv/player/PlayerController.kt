@@ -274,12 +274,12 @@ class PlayerController(
     /**
      * Tells the box that video is the current activity. Fire TV's screensaver ignores
      * [android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON] and sleeps unless a media
-     * session is playing. The guide preview stays out of this so a muted channel left on the
-     * guide can still sleep. Released before the player.
+     * session is playing. Every on-screen player publishes one: live, movies, series, recordings,
+     * and the guide preview. The session follows this player, so a pause or a stop lets the
+     * screensaver return. Released before the player.
      */
-    private val playbackSession: MediaSession? =
-        if (preview) null
-        else MediaSession.Builder(context, player)
+    private val playbackSession: MediaSession =
+        MediaSession.Builder(context, player)
             .setId("xtream-${System.identityHashCode(this)}")
             .build()
 
@@ -425,7 +425,7 @@ class PlayerController(
 
     fun release() {
         switchJob?.cancel()
-        playbackSession?.release()
+        playbackSession.release()
         player.release()
     }
 

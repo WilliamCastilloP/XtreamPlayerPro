@@ -14,8 +14,8 @@ android {
         applicationId = "app.xtream.player"
         minSdk = 23
         targetSdk = 35
-        versionCode = 45
-        versionName = "0.18.15"
+        versionCode = 46
+        versionName = "0.18.16"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.18.16
+
+- El salvapantallas se queda fuera con cualquier video en pantalla: series, películas, Anime, TV en vivo, grabaciones y la vista previa de la guía. Si el video se pausa o se detiene, el salvapantallas puede volver.
+
 ## 0.18.15
 
 - Mientras se reproduce un capítulo o un canal, el Stick deja de tratarlo como inactividad. El salvapantallas ya no entra encima del video. Si pausas y no tocas el control, el salvapantallas puede volver.

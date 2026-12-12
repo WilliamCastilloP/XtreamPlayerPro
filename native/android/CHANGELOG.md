@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.18.15
+
+- Mientras se reproduce un capítulo o un canal, el Stick deja de tratarlo como inactividad. El salvapantallas ya no entra encima del video. Si pausas y no tocas el control, el salvapantallas puede volver.
+
 ## 0.18.14
 
 - En Continuar viendo, si terminas un capítulo y hay otro después, la fila muestra ese siguiente aunque no lo hayas empezado. Vale en Series y en Anime.

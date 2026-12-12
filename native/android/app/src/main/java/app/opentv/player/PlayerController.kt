@@ -25,6 +25,7 @@ import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy
 import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
+import androidx.media3.session.MediaSession
 import app.opentv.data.model.Source
 import app.opentv.player.vod.TunableVodLoadControl
 import java.util.concurrent.atomic.AtomicReference
@@ -271,6 +272,18 @@ class PlayerController(
         }
 
     /**
+     * Tells the box that video is the current activity. Fire TV's screensaver ignores
+     * [android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON] and sleeps unless a media
+     * session is playing. Every on-screen player publishes one: live, movies, series, recordings,
+     * and the guide preview. The session follows this player, so a pause or a stop lets the
+     * screensaver return. Released before the player.
+     */
+    private val playbackSession: MediaSession =
+        MediaSession.Builder(context, player)
+            .setId("xtream-${System.identityHashCode(this)}")
+            .build()
+
+    /**
      * Switches playback.
      *
      * @param debounce when true (the default for channel surfing) the switch waits briefly so
@@ -412,6 +425,7 @@ class PlayerController(
 
     fun release() {
         switchJob?.cancel()
+        playbackSession.release()
         player.release()
     }
 
